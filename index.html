@@ -732,6 +732,41 @@ h2 { font-size: 1.1rem; }
 .wl-tc{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #f6d7e4;padding-top:10px;margin-top:2px}
 .wl-tc .st{display:flex;gap:6px}.wl-tc .st i{width:30px;height:30px;border-radius:50%;border:2px dashed #f3a6c6;display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:700;color:#c42a74}
 .wl-tc .st i.on{border:2.5px solid #c42a74;background:#fde8f1}
+/* ===== Inicio: cita + sellos, curso ===== */
+.hme{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #f6d7e4;border-radius:20px;padding:10px 12px;box-shadow:0 14px 28px -22px rgba(110,30,70,.6);cursor:pointer;font:inherit;color:inherit}
+.hme .dd{width:48px;height:52px;flex:none;border-radius:13px;background:var(--accent-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:.62rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase}
+.hme .dd b{font-size:1.2rem;color:var(--fg)}
+.hme .tx{flex:1;min-width:0;font-size:.75rem;color:var(--muted)}.hme .tx b{display:block;font-size:.9rem;color:var(--fg)}
+.hme .st{display:flex;gap:4px}.hme .st i{width:24px;height:24px;border-radius:50%;border:2px dashed #f3a6c6;display:grid;place-items:center;font-style:normal;font-size:.68rem;color:var(--accent-ink);font-weight:700}
+.hme .st i.on{border:2px solid var(--accent-ink);background:var(--accent-soft)}
+.hcourse{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;border-radius:20px;padding:14px 18px;background:linear-gradient(120deg,#3a1028,#6b2048);color:#fff;font:inherit;cursor:pointer;box-shadow:0 14px 28px -18px rgba(58,16,40,.8)}
+.hcourse b{display:block;font-size:.95rem}.hcourse small{color:#f9b8d2;font-size:.78rem}.hcourse>span:last-child{font-size:1.4rem}
+/* ===== Final de la reserva: regalo ===== */
+.gift{display:flex;gap:12px;align-items:center;text-align:left;background:var(--accent-soft);border-radius:20px;padding:14px}
+.gift>span{font-size:1.9rem}.gift b{display:block}.gift small{font-size:.8rem;color:var(--muted)}
+/* ===== Aviso corto ===== */
+.ztoast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);opacity:0;z-index:400;background:#3a1028;color:#fff;border-radius:999px;padding:9px 18px;font:600 .85rem Poppins,sans-serif;transition:.3s;pointer-events:none;white-space:nowrap}
+.ztoast.on{transform:translate(-50%,0);opacity:1}
+/* ===== Ventanita de abajo (Lavori) ===== */
+.zsheet-bg{position:fixed;inset:0;z-index:120;background:rgba(36,24,32,.45);display:flex;align-items:flex-end;justify-content:center}
+.zsheet-bg[hidden]{display:none!important}
+.zsheet{width:100%;max-width:560px;background:#fff;border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:inst-up .35s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow:auto}
+.zsheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.zsheet img{display:block;width:100%;max-height:52vh;object-fit:cover;border-radius:20px}
+.zsheet h3{margin:12px 0 2px;font-size:1.15rem}.zsheet p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.zsheet .ncta{width:100%}
+.works img{cursor:pointer}
+/* ===== Tarjeta a pantalla completa ===== */
+.tc-full{position:fixed;inset:0;z-index:350;background:radial-gradient(120% 80% at 50% 30%,#ffd3e5 0%,#f9a8c9 55%,#f07aaa 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px}
+.tc-full[hidden]{display:none!important}
+.tc-full .tcard{width:100%;max-width:420px;transform:scale(1.04)}
+.tc-full .tc-big{font:700 1.4rem Poppins,sans-serif;color:#3a1028;text-align:center}
+.tc-full button{border:0;border-radius:999px;background:#fff;color:#c42a74;font:600 .95rem Poppins,sans-serif;padding:12px 26px;min-height:46px;cursor:pointer}
+.tc-show{margin-top:4px}
+.tc-hist{border:1.5px solid var(--line);border-radius:20px;padding:4px 14px;background:#fff}
+.tc-hist h3{font-size:.95rem;margin:10px 0 2px}
+.tc-hist div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f6d7e4;font-size:.88rem}.tc-hist div:last-child{border:0}
+.tc-hist em{font-style:normal;color:var(--muted)}
 /* ===== Bienvenida ===== */
 #welcome{position:fixed;inset:0;z-index:300;background:#fff;overflow:hidden;transition:opacity .45s ease,transform .45s ease}
 #welcome.out{opacity:0;transform:scale(1.03);pointer-events:none}
@@ -815,6 +850,8 @@ h2 { font-size: 1.1rem; }
       <button class="ncta" type="button" data-tab="book"><span data-i="hCta"></span><span aria-hidden="true">→</span></button>
     </section>
 
+    <button class="hme" type="button" id="hme" data-tab="tess" hidden></button>
+
     <section class="inst" id="inst-card" hidden>
       <img src="icon-192.png" alt="" width="40" height="40">
       <div class="inst-tx"><b data-i="instT"></b><small data-i="instS"></small></div>
@@ -842,8 +879,9 @@ h2 { font-size: 1.1rem; }
         <div class="cf-dots" id="cf-dots"></div>
         <button class="cf-arr" type="button" id="cf-next" aria-label="Successivo"><span aria-hidden="true">›</span></button>
       </div>
-      <button class="alt cf-all" type="button" data-tab="works" data-i="seeAll"></button>
     </section>
+
+    <button class="hcourse" type="button" data-tab="course"><span><b data-i="hcT"></b><small data-i="hcS"></small></span><span aria-hidden="true">›</span></button>
 
     <div class="homelinks">
       <button class="alt" type="button" id="owner-btn" data-tab="today" hidden>Panel de Zoe</button>
@@ -1040,6 +1078,7 @@ h2 { font-size: 1.1rem; }
       <div class="done-ico" aria-hidden="true">✓</div>
       <h1 data-i="doneTitle"></h1>
       <p id="done-text"></p>
+      <div class="gift" id="done-gift" hidden><span aria-hidden="true">🎁</span><div><b data-i="giftT"></b><small data-i="giftS"></small></div></div>
       <section class="me-card" id="reg">
         <p class="me-hi" data-i="regTitle"></p>
         <p class="small" data-i="regSub"></p>
@@ -1054,6 +1093,23 @@ h2 { font-size: 1.1rem; }
     </section>
   </div>
 
+  <div class="view" id="view-tess" hidden>
+    <header>
+      <div class="brandrow">
+        <p class="brand"><span class="logo-nail" aria-hidden="true"></span><span class="wm">zoeunghie_</span></p>
+        <div class="lang" role="group" aria-label="Lingua / Idioma">
+          <button type="button" data-lang="it" aria-pressed="true">IT</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+      </div>
+      <h1 data-i="tcTitle"></h1>
+    </header>
+    <section class="tc-wrap" id="tess" aria-live="polite">
+      <div id="tc-out"></div>
+      <div id="tc-hist"></div>
+    </section>
+  </div>
+
   <div class="view" id="view-info" hidden>
     <header>
       <div class="brandrow">
@@ -1065,10 +1121,7 @@ h2 { font-size: 1.1rem; }
       </div>
       <h1>Info</h1>
     </header>
-    <section class="tc-wrap" id="tess" aria-live="polite">
-      <h2 data-i="tcTitle"></h2>
-      <div id="tc-out"></div>
-    </section>
+
     <section class="panel">
       <h2 data-i="priceListTitle"></h2>
       <div id="listino"></div>
@@ -1339,9 +1392,9 @@ h2 { font-size: 1.1rem; }
 
 <nav class="bnav" id="bnav" aria-label="Menu">
   <button type="button" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span data-i="back"></span></button>
-  <button type="button" data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="navBook"></span></button>
-  <button type="button" class="fab" data-tab="course"><span class="fab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span data-i="segCourse"></span></button>
   <button type="button" data-tab="works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-i="navWorks"></span></button>
+  <button type="button" class="fab" data-tab="book"><span class="fab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span data-i="navBook"></span></button>
+  <button type="button" data-tab="tess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg><span data-i="navTess"></span></button>
   <button type="button" data-tab="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Info</span></button>
 </nav>
 <nav class="bnav" id="onav" aria-label="Panel de Zoe" hidden>
@@ -1732,6 +1785,22 @@ const I18N = {
     hTitle2: "con calma e cura.",
     hCta: "Prenota ora",
     tcTitle: "La tua tessera fedeltà",
+    navTess: "Tessera",
+    hcT: "Diventa nail artist",
+    hcS: "Corso online Base e Avanzato",
+    giftT: "Ti ho creato la tessera",
+    giftS: "Il 1° timbro arriva alla tua visita. Al 3° la rimozione è gratis.",
+    toastCard: "Tessera creata ✓",
+    tcShow: "Mostrala a Zoe",
+    tcHist: "Le tue visite",
+    tcHAdd: "Visita",
+    tcHRedeem: "Premio usato 🎁",
+    tcHNew: "Tessera creata",
+    tcClose: "Chiudi",
+    wWant: "Voglio questo",
+    wBook: "Prenota",
+    hmeNext: "Il tuo appuntamento",
+    hmeCard: "La tua tessera",
     tcIntro: "Ogni visita un timbro: al 3° la rimozione è gratis. Crea la tua tessera, è gratis.",
     tcName: "Nome e cognome",
     tcPhone: "Telefono (WhatsApp)",
@@ -1987,6 +2056,22 @@ const I18N = {
     hTitle2: "con calma y cuidado.",
     hCta: "Reservar ahora",
     tcTitle: "Tu tarjeta de fidelidad",
+    navTess: "Tarjeta",
+    hcT: "Hazte nail artist",
+    hcS: "Curso online Base y Avanzado",
+    giftT: "Te creé la tarjeta",
+    giftS: "El 1.er sello llega con tu visita. En el 3.º el retiro es gratis.",
+    toastCard: "Tarjeta creada ✓",
+    tcShow: "Muéstrasela a Zoe",
+    tcHist: "Tus visitas",
+    tcHAdd: "Visita",
+    tcHRedeem: "Premio usado 🎁",
+    tcHNew: "Tarjeta creada",
+    tcClose: "Cerrar",
+    wWant: "Quiero este",
+    wBook: "Reservar",
+    hmeNext: "Tu cita",
+    hmeCard: "Tu tarjeta",
     tcIntro: "Cada visita un sello: en el 3° el retiro es gratis. Crea tu tarjeta, es gratis.",
     tcName: "Nombre y apellido",
     tcPhone: "Teléfono (WhatsApp)",
@@ -2432,6 +2517,7 @@ function goStep(s) {
     $("reg-name").value = state.name.trim(); $("reg-phone").value = normPhone(state.phone) ? "+" + normPhone(state.phone) : "";
     $("reg-ok").hidden = true; setStatus("reg-err", "");
     confetti(document.querySelector('#view-book .step[data-step="done"]'));
+    if (typeof TC !== "undefined") TC.auto(state.name, state.phone);
   }
   syncChrome();
   window.scrollTo(0, 0);
@@ -3330,7 +3416,7 @@ $("cert-form").addEventListener("submit", async (e) => {
 });
 
 /* --- pestañas --- */
-const TABS = ["home", "works", "book", "course", "kit", "info", "today", "agenda", "cards", "qr", "settings", "cert", "month", "stock", "more"];
+const TABS = ["home", "works", "book", "course", "kit", "tess", "info", "today", "agenda", "cards", "qr", "settings", "cert", "month", "stock", "more"];
 function showTab(which) {
   currentView = which;
   TABS.forEach((n) => { $("view-" + n).hidden = n !== which; });
@@ -3416,12 +3502,17 @@ document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click
 }
 </script>
 <script>
-/* Tarjeta de fidelidad: la clienta entra con su teléfono (registro libre). Los sellos los pone Zoe desde /zoe.html */
+/* Tarjeta de fidelidad, aviso corto, tarjetita del inicio y ventanita de Lavori */
+const toast = (msg) => {
+  let el = document.getElementById("ztoast");
+  if (!el) { el = document.createElement("div"); el.id = "ztoast"; el.className = "ztoast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2400);
+};
 const TC = (() => {
-  const out = document.getElementById("tc-out");
+  const out = document.getElementById("tc-out"), hist = document.getElementById("tc-hist");
   const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let phone = ""; try { phone = localStorage.getItem("zoe-card") || ""; } catch (e) {}
-  let current = null, err = "";
+  let current = null, visits = [], err = "";
   const save = (p) => { phone = p; try { if (p) localStorage.setItem("zoe-card", p); else localStorage.removeItem("zoe-card"); } catch (e) {} };
   const api = async (method, qs, body) => {
     const r = await fetch("/api/card" + (qs || ""), { method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
@@ -3430,45 +3521,134 @@ const TC = (() => {
     if (!r.ok) throw new Error(j.error || "http");
     return j;
   };
+  const cardHtml = (c) => {
+    const st = [0, 1, 2].map((i) => i < c.stamps ? '<i class="on">✓</i>' : "<i>" + (i === 2 ? esc(t("tcFree")) : i + 1) + "</i>").join("");
+    const msg = c.ready ? t("tcReady") : c.stamps === 0 ? t("tcRule") : t("tcLeft").replace("{n}", c.goal - c.stamps);
+    return '<div class="tcard' + (c.ready ? " done" : "") + '"><div class="tc-h"><span class="scr">zoeunghie_</span><small>N. ' + esc(String(c.phone).slice(-4)) + " · " + esc(c.name) + "</small></div>" +
+      '<div class="tc-st">' + st + '</div><p class="tc-msg">' + esc(msg) + "</p></div>";
+  };
+  const fmtD = (iso) => { const d = new Date(String(iso).replace(" ", "T") + "Z"); return isNaN(d) ? "" : new Intl.DateTimeFormat(loc(), { day: "numeric", month: "short" }).format(d); };
   function form() {
     const n = (me && me.name) || "", p = (me && me.phone) ? "+" + me.phone : "";
     out.innerHTML = '<div class="tc-form"><p>' + esc(t("tcIntro")) + '</p>' +
       '<input id="tc-n" autocomplete="name" placeholder="' + esc(t("tcName")) + '" value="' + esc(n) + '">' +
       '<input id="tc-p" type="tel" inputmode="tel" autocomplete="tel" placeholder="' + esc(t("tcPhone")) + '" value="' + esc(p) + '">' +
-      (err ? '<p class="tc-err">' + esc(err) + "</p>" : "") +
+      (err && err !== "load" ? '<p class="tc-err">' + esc(err) + "</p>" : "") +
       '<button class="btn" type="button" id="tc-go">' + esc(t("tcCreate")) + "</button><p>" + esc(t("tcHave")) + "</p></div>";
+    hist.innerHTML = "";
   }
   function show(c) {
-    const st = [0, 1, 2].map((i) => i < c.stamps ? '<i class="on">✓</i>' : "<i>" + (i === 2 ? esc(t("tcFree")) : i + 1) + "</i>").join("");
-    const msg = c.ready ? t("tcReady") : c.stamps === 0 ? t("tcRule") : t("tcLeft").replace("{n}", c.goal - c.stamps);
-    out.innerHTML = '<div class="tcard' + (c.ready ? " done" : "") + '"><div class="tc-h"><span class="scr">zoeunghie_</span><small>N. ' + esc(String(c.phone).slice(-4)) + " · " + esc(c.name) + "</small></div>" +
-      '<div class="tc-st">' + st + '</div><p class="tc-msg">' + esc(msg) + "</p></div>" +
+    out.innerHTML = cardHtml(c) +
+      '<button class="ncta tc-show" type="button" id="tc-full-b"><span>' + esc(t("tcShow")) + '</span><span aria-hidden="true">⤢</span></button>' +
       '<div class="tc-acts"><button type="button" id="tc-ref">↻ ' + esc(t("tcRefresh")) + '</button><button type="button" class="mut" id="tc-out-b">' + esc(t("tcOut")) + "</button></div>";
+    const rows = visits.map((v) => "<div><span>" + esc(v.kind === "redeem" ? t("tcHRedeem") : t("tcHAdd")) + "</span><em>" + esc(fmtD(v.at)) + "</em></div>").join("") +
+      (c.created_at ? "<div><span>" + esc(t("tcHNew")) + "</span><em>" + esc(fmtD(c.created_at)) + "</em></div>" : "");
+    hist.innerHTML = rows ? '<div class="tc-hist"><h3>' + esc(t("tcHist")) + "</h3>" + rows + "</div>" : "";
   }
-  function render() { if (current) show(current); else if (err === "load") out.innerHTML = '<p class="tc-err">' + esc(t("tcErr")) + "</p>"; else form(); }
+  function render() {
+    if (current) show(current);
+    else if (err === "load") { out.innerHTML = '<p class="tc-err">' + esc(t("tcErr")) + "</p>"; hist.innerHTML = ""; }
+    else form();
+    renderHme();
+  }
+  function renderHme() {
+    const box = document.getElementById("hme"); if (!box) return;
+    const s = me && me.date && SERVICES.find((x) => x.id === me.service), up = s && me.date >= key(new Date());
+    if (!up && !current) { box.hidden = true; return; }
+    let left = "", tx = "";
+    if (up) {
+      const d = new Date(me.date + "T12:00");
+      left = '<span class="dd">' + esc(new Intl.DateTimeFormat(loc(), { weekday: "short" }).format(d)) + "<b>" + d.getDate() + "</b>" + esc(new Intl.DateTimeFormat(loc(), { month: "short" }).format(d)) + "</span>";
+      tx = esc(t("hmeNext")) + "<b>" + esc(s[lang].name) + (typeof me.time === "number" ? " · " + hhmm(me.time) : "") + "</b>";
+    } else tx = esc(t("hmeCard")) + "<b>" + esc(t("tcStamps").replace("{n}", current.stamps)) + "</b>";
+    const st = current ? '<span class="st">' + [0, 1, 2].map((i) => '<i class="' + (i < current.stamps ? "on" : "") + '">' + (i < current.stamps ? "✓" : "") + "</i>").join("") + "</span>" : "";
+    box.innerHTML = left + '<span class="tx">' + tx + "</span>" + st;
+    box.hidden = false;
+  }
   async function load() {
     if (!phone) { current = null; render(); return null; }
-    try { const j = await api("GET", "?phone=" + encodeURIComponent(phone)); current = j.card; if (!current) save(""); err = ""; }
+    try { const j = await api("GET", "?phone=" + encodeURIComponent(phone)); current = j.card; visits = j.visits || []; if (!current) save(""); err = ""; }
     catch (e) { err = "load"; }
     render(); return current;
   }
+  async function auto(name, ph) {
+    if (current || !name || String(name).trim().length < 2 || !ph) return;
+    try {
+      const j = await api("POST", "", { name, phone: ph });
+      if (!j.card) return;
+      current = j.card; visits = j.visits || []; save(current.phone); err = "";
+      render();
+      const g = document.getElementById("done-gift"); if (g) g.hidden = false;
+      toast(t("toastCard"));
+    } catch (e) {}
+  }
+  function full() {
+    if (!current) return;
+    let el = document.getElementById("tc-full");
+    if (!el) { el = document.createElement("div"); el.id = "tc-full"; el.className = "tc-full"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); document.body.appendChild(el);
+      el.addEventListener("click", (e) => { if (e.target.closest("[data-close]") || e.target === el) el.hidden = true; }); }
+    el.innerHTML = '<p class="tc-big">' + esc(current.name) + "</p>" + cardHtml(current) + '<button type="button" data-close>' + esc(t("tcClose")) + "</button>";
+    el.hidden = false;
+  }
   out.addEventListener("click", async (e) => {
-    if (e.target.id === "tc-go") {
-      const n = document.getElementById("tc-n").value, p = document.getElementById("tc-p").value;
-      e.target.disabled = true;
+    if (e.target.closest("#tc-go")) {
+      const n = document.getElementById("tc-n").value, p = document.getElementById("tc-p").value, b = e.target.closest("#tc-go");
+      b.disabled = true;
       try {
         const lookup = await api("GET", "?phone=" + encodeURIComponent(p)).catch(() => ({ card: null }));
         const j = lookup.card ? lookup : await api("POST", "", { name: n, phone: p });
-        current = j.card; save(current.phone); err = "";
+        current = j.card; visits = j.visits || []; save(current.phone); err = "";
+        if (!lookup.card) toast(t("toastCard"));
       } catch (x) { err = x.message === "http" ? t("tcErr") : t("tcErrIn"); }
       render();
-    } else if (e.target.id === "tc-ref") { load(); }
-    else if (e.target.id === "tc-out-b") { save(""); current = null; err = ""; render(); }
+    } else if (e.target.closest("#tc-ref")) load();
+    else if (e.target.closest("#tc-full-b")) full();
+    else if (e.target.closest("#tc-out-b")) { save(""); current = null; visits = []; err = ""; render(); }
   });
-  render(); if (phone) load();
+  addEventListener("keydown", (e) => { const el = document.getElementById("tc-full"); if (e.key === "Escape" && el) el.hidden = true; });
   document.addEventListener("click", (e) => { const b = e.target.closest(".lang button[data-lang]"); if (b) setTimeout(render, 0); });
-  return { load, get phone() { return phone; }, get card() { return current; } };
+  render(); if (phone) load();
+  return { load, auto, get phone() { return phone; }, get card() { return current; } };
 })();
+
+/* Lavori: al tocar una foto se abre abajo con «Voglio questo» */
+{
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const IMG_SVC = { "fotos/l1.jpg": "ciglia" };
+  const bg = document.createElement("div"); bg.className = "zsheet-bg"; bg.hidden = true;
+  bg.innerHTML = '<div class="zsheet" role="dialog" aria-modal="true" aria-labelledby="zs-h"></div>';
+  document.body.appendChild(bg);
+  const sh = bg.firstChild;
+  let pick = null;
+  document.querySelector(".works").addEventListener("click", (e) => {
+    const img = e.target.closest("img"); if (!img) return;
+    const src = img.getAttribute("src");
+    const m = MODELS.find((x) => x.img === src) || null;
+    const svcId = m ? m.svc : IMG_SVC[src] || null;
+    const s = svcId && SERVICES.find((x) => x.id === svcId);
+    pick = { m, s };
+    sh.innerHTML = '<div class="grab"></div><img src="' + esc(src) + '" alt="">' +
+      '<h3 id="zs-h">' + esc(m ? m[lang] : s ? s[lang].name : "zoeunghie_") + "</h3>" +
+      "<p>" + (s ? esc(s[lang].name) + " · " + esc(t("from")) + " " + esc(euro(s.price)) + " · " + s.min + " " + esc(t("min")) : "") + "</p>" +
+      '<button class="ncta" type="button" id="zs-go"><span>' + esc(m ? t("wWant") : t("wBook")) + '</span><span aria-hidden="true">→</span></button>';
+    bg.hidden = false;
+  });
+  bg.addEventListener("click", (e) => {
+    if (e.target === bg) { bg.hidden = true; return; }
+    if (!e.target.closest("#zs-go")) return;
+    bg.hidden = true;
+    const { m, s } = pick || {};
+    if (s) {
+      state.service = s.id; state.time = null; state.path = "quick"; state.model = m ? m.id : null; svcOpen = s.id; mFilter = "all";
+      renderServices(); renderDesign(); renderTimes(); renderSummary();
+      showTab("book"); goStep("when");
+    } else showTab("book");
+  });
+  let y0 = null;
+  sh.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+  sh.addEventListener("touchend", (e) => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 80 && sh.scrollTop <= 0) bg.hidden = true; y0 = null; });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") bg.hidden = true; });
+}
 </script>
 <script>
 /* Pantalla de bienvenida: logo 1,5 s y luego la foto de Zoe con los botones. Una vez por visita. */
@@ -3519,7 +3699,7 @@ const TC = (() => {
       const b = e.target.closest("[data-wl]"); if (!b) return;
       const go = b.dataset.wl;
       if (go === "again") { close(); const a = document.getElementById("again-btn"); if (a) a.click(); else showTab("book"); }
-      else if (go === "tess") { close("info"); setTimeout(() => { const el = document.getElementById("tess"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
+      else if (go === "tess") close("tess");
       else close(go);
     });
   }

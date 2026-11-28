@@ -14,7 +14,9 @@ export async function onRequestPost({ request, env }) {
   else return json({ error: "action" }, 400);
   await env.DB.batch([
     env.DB.prepare("UPDATE clients SET stamps = ?, rewards = ?, updated_at = datetime('now') WHERE phone = ?").bind(stamps, rewards, phone),
-    env.DB.prepare("INSERT INTO visits (phone, kind) VALUES (?, ?)").bind(phone, b.action),
+    b.action === "undo"
+      ? env.DB.prepare("DELETE FROM visits WHERE id = (SELECT max(id) FROM visits WHERE phone = ? AND kind = 'add')").bind(phone)
+      : env.DB.prepare("INSERT INTO visits (phone, kind) VALUES (?, ?)").bind(phone, b.action),
   ]);
   return json({ card: card({ ...r, stamps, rewards }) });
 }

@@ -9,7 +9,8 @@ export const normPhone = (p) => {
   return d.length >= 8 && d.length <= 15 ? d : "";
 };
 export const cleanName = (n) => String(n || "").replace(/\s+/g, " ").trim().slice(0, 60);
-export const card = (r) => r && { name: r.name, phone: r.phone, stamps: r.stamps, goal: GOAL, ready: r.stamps >= GOAL, rewards: r.rewards };
+export const card = (r) => r && { name: r.name, phone: r.phone, stamps: r.stamps, goal: GOAL, ready: r.stamps >= GOAL, rewards: r.rewards, created_at: r.created_at };
+export const visits = async (env, phone) => (await env.DB.prepare("SELECT kind, at FROM visits WHERE phone = ? AND kind IN ('add','redeem') ORDER BY id DESC LIMIT 12").bind(phone).all()).results;
 export async function body(request) { try { return await request.json(); } catch (e) { return {}; } }
 async function sha256(s) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));

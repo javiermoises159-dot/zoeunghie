@@ -1,11 +1,11 @@
 // Clienta: ver su tarjeta (GET ?phone=) o registrarse (POST {name, phone}). Registro libre.
-import { json, normPhone, cleanName, card, body } from "../_lib.js";
+import { json, normPhone, cleanName, card, body, visits } from "../_lib.js";
 
 export async function onRequestGet({ request, env }) {
   const phone = normPhone(new URL(request.url).searchParams.get("phone"));
   if (!phone) return json({ error: "phone" }, 400);
   const r = await env.DB.prepare("SELECT * FROM clients WHERE phone = ?").bind(phone).first();
-  return r ? json({ card: card(r) }) : json({ card: null }, 404);
+  return r ? json({ card: card(r), visits: await visits(env, phone) }) : json({ card: null }, 404);
 }
 
 export async function onRequestPost({ request, env }) {
@@ -15,5 +15,5 @@ export async function onRequestPost({ request, env }) {
   if (name.length < 2) return json({ error: "name" }, 400);
   await env.DB.prepare("INSERT INTO clients (phone, name) VALUES (?, ?) ON CONFLICT(phone) DO NOTHING").bind(phone, name).run();
   const r = await env.DB.prepare("SELECT * FROM clients WHERE phone = ?").bind(phone).first();
-  return json({ card: card(r) });
+  return json({ card: card(r), visits: await visits(env, phone) });
 }

@@ -1,6 +1,6 @@
 // zoeunghie_: copia locale per aprire l'app anche con poca rete.
 // Prima prova la rete (così si vede sempre l'ultima versione), se manca usa la copia.
-const C = "zoe-v4";
+const C = "zoe-v5";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(C).then((c) => c.addAll(["/", "/index.html", "/config.js", "/fotos/hero.jpg", "/icon-192.png"])));
   self.skipWaiting();
