@@ -707,6 +707,31 @@ h2 { font-size: 1.1rem; }
 .lc-disc { margin-top: 6px; align-self: flex-start; font-size: 10.5px; font-weight: 600; color: #2f8f5b; background: #e6f6ee; border-radius: 99px; padding: 3px 8px; }
 .c-disc { margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: #e6f6ee; color: #1f6b43; font-size: 14px; }
 .brand-logo img{display:block;width:64px;height:auto;filter:drop-shadow(0 6px 14px rgba(70,15,45,.45))}
+/* ===== Tarjeta de fidelidad (estilo B: tarjeta de sellos) ===== */
+.tc-wrap{gap:12px!important;scroll-margin-top:16px}
+.tcard{position:relative;background:#fff;border:2px solid #f3d3e1;border-radius:26px;padding:18px 20px 16px;box-shadow:0 22px 40px -26px rgba(110,30,70,.7);overflow:hidden}
+.tcard::before,.tcard::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid #f3d3e1;transform:translateY(-50%)}
+.tcard::before{left:-13px}.tcard::after{right:-13px}
+.tc-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tc-h .scr{font-family:"Great Vibes",cursive;font-size:2rem;color:#c42a74;line-height:1}
+.tc-h small{font-size:.75rem;color:var(--muted);text-align:right}
+.tc-st{display:flex;justify-content:space-around;margin:18px 0 14px}
+.tc-st i{font-style:normal;width:72px;height:72px;border-radius:50%;border:2.5px dashed #f3a6c6;display:grid;place-items:center;font-weight:700;color:#c42a74;font-size:.72rem;transform:rotate(-8deg)}
+.tc-st i.on{border:3px solid #c42a74;background:#fde8f1;font-size:1.7rem;animation:tc-pop .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tc-pop{from{transform:rotate(-8deg) scale(.6);opacity:0}}
+.tc-msg{margin:0;font-size:.92rem;color:var(--fg)}
+.tcard.done{border-color:#c42a74;background:linear-gradient(160deg,#fff,#fde8f1)}
+.tc-acts{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.tc-acts button{background:none;border:0;color:var(--accent-ink);font:600 .85rem Poppins,sans-serif;cursor:pointer;padding:8px 0;min-height:40px}
+.tc-acts button.mut{color:var(--muted);font-weight:500}
+.tc-form{display:grid;gap:8px}
+.tc-form input{font:16px Poppins,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;min-height:48px;width:100%}
+.tc-form .btn{width:100%;min-height:50px}
+.tc-form p{margin:0;font-size:.88rem;color:var(--muted)}
+.tc-err{color:#b3261e!important;font-size:.85rem!important}
+.wl-tc{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #f6d7e4;padding-top:10px;margin-top:2px}
+.wl-tc .st{display:flex;gap:6px}.wl-tc .st i{width:30px;height:30px;border-radius:50%;border:2px dashed #f3a6c6;display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:700;color:#c42a74}
+.wl-tc .st i.on{border:2.5px solid #c42a74;background:#fde8f1}
 /* ===== Bienvenida ===== */
 #welcome{position:fixed;inset:0;z-index:300;background:#fff;overflow:hidden;transition:opacity .45s ease,transform .45s ease}
 #welcome.out{opacity:0;transform:scale(1.03);pointer-events:none}
@@ -1040,6 +1065,10 @@ h2 { font-size: 1.1rem; }
       </div>
       <h1>Info</h1>
     </header>
+    <section class="tc-wrap" id="tess" aria-live="polite">
+      <h2 data-i="tcTitle"></h2>
+      <div id="tc-out"></div>
+    </section>
     <section class="panel">
       <h2 data-i="priceListTitle"></h2>
       <div id="listino"></div>
@@ -1702,6 +1731,22 @@ const I18N = {
     hTitle1: "Unghie fatte",
     hTitle2: "con calma e cura.",
     hCta: "Prenota ora",
+    tcTitle: "La tua tessera fedeltà",
+    tcIntro: "Ogni visita un timbro: al 3° la rimozione è gratis. Crea la tua tessera, è gratis.",
+    tcName: "Nome e cognome",
+    tcPhone: "Telefono (WhatsApp)",
+    tcCreate: "Crea la mia tessera",
+    tcHave: "Hai già la tessera? Scrivi il tuo numero.",
+    tcRule: "Ogni visita, un timbro. Al 3° la rimozione è gratis.",
+    tcLeft: "Ancora {n} e la rimozione è gratis",
+    tcReady: "Hai completato la tessera! La prossima rimozione è gratis 💕",
+    tcFree: "GRATIS",
+    tcRefresh: "Aggiorna",
+    tcOut: "Non sei tu?",
+    tcErr: "Non riesco a caricare la tessera ora. Riprova tra poco.",
+    tcErrIn: "Controlla nome e numero.",
+    tcWl: "La tua tessera fedeltà",
+    tcStamps: "{n} timbri su 3",
     wlHi: "Benvenuta",
     wlPlace: "UNGHIE E CIGLIA · TORINO",
     wlTitle: "Benvenuta da Zoe",
@@ -1941,6 +1986,22 @@ const I18N = {
     hTitle1: "Uñas hechas",
     hTitle2: "con calma y cuidado.",
     hCta: "Reservar ahora",
+    tcTitle: "Tu tarjeta de fidelidad",
+    tcIntro: "Cada visita un sello: en el 3° el retiro es gratis. Crea tu tarjeta, es gratis.",
+    tcName: "Nombre y apellido",
+    tcPhone: "Teléfono (WhatsApp)",
+    tcCreate: "Crear mi tarjeta",
+    tcHave: "¿Ya tienes tarjeta? Escribe tu número.",
+    tcRule: "Cada visita, un sello. En el 3° el retiro es gratis.",
+    tcLeft: "Te faltan {n} y el retiro es gratis",
+    tcReady: "¡Completaste la tarjeta! El próximo retiro es gratis 💕",
+    tcFree: "GRATIS",
+    tcRefresh: "Actualizar",
+    tcOut: "¿No eres tú?",
+    tcErr: "No puedo cargar la tarjeta ahora. Prueba en un rato.",
+    tcErrIn: "Revisa nombre y número.",
+    tcWl: "Tu tarjeta de fidelidad",
+    tcStamps: "{n} sellos de 3",
     wlHi: "Bienvenida",
     wlPlace: "UÑAS Y PESTAÑAS · TURÍN",
     wlTitle: "Bienvenida con Zoe",
@@ -3355,6 +3416,61 @@ document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click
 }
 </script>
 <script>
+/* Tarjeta de fidelidad: la clienta entra con su teléfono (registro libre). Los sellos los pone Zoe desde /zoe.html */
+const TC = (() => {
+  const out = document.getElementById("tc-out");
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let phone = ""; try { phone = localStorage.getItem("zoe-card") || ""; } catch (e) {}
+  let current = null, err = "";
+  const save = (p) => { phone = p; try { if (p) localStorage.setItem("zoe-card", p); else localStorage.removeItem("zoe-card"); } catch (e) {} };
+  const api = async (method, qs, body) => {
+    const r = await fetch("/api/card" + (qs || ""), { method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 404) return { card: null };
+    if (!r.ok) throw new Error(j.error || "http");
+    return j;
+  };
+  function form() {
+    const n = (me && me.name) || "", p = (me && me.phone) ? "+" + me.phone : "";
+    out.innerHTML = '<div class="tc-form"><p>' + esc(t("tcIntro")) + '</p>' +
+      '<input id="tc-n" autocomplete="name" placeholder="' + esc(t("tcName")) + '" value="' + esc(n) + '">' +
+      '<input id="tc-p" type="tel" inputmode="tel" autocomplete="tel" placeholder="' + esc(t("tcPhone")) + '" value="' + esc(p) + '">' +
+      (err ? '<p class="tc-err">' + esc(err) + "</p>" : "") +
+      '<button class="btn" type="button" id="tc-go">' + esc(t("tcCreate")) + "</button><p>" + esc(t("tcHave")) + "</p></div>";
+  }
+  function show(c) {
+    const st = [0, 1, 2].map((i) => i < c.stamps ? '<i class="on">✓</i>' : "<i>" + (i === 2 ? esc(t("tcFree")) : i + 1) + "</i>").join("");
+    const msg = c.ready ? t("tcReady") : c.stamps === 0 ? t("tcRule") : t("tcLeft").replace("{n}", c.goal - c.stamps);
+    out.innerHTML = '<div class="tcard' + (c.ready ? " done" : "") + '"><div class="tc-h"><span class="scr">zoeunghie_</span><small>N. ' + esc(String(c.phone).slice(-4)) + " · " + esc(c.name) + "</small></div>" +
+      '<div class="tc-st">' + st + '</div><p class="tc-msg">' + esc(msg) + "</p></div>" +
+      '<div class="tc-acts"><button type="button" id="tc-ref">↻ ' + esc(t("tcRefresh")) + '</button><button type="button" class="mut" id="tc-out-b">' + esc(t("tcOut")) + "</button></div>";
+  }
+  function render() { if (current) show(current); else if (err === "load") out.innerHTML = '<p class="tc-err">' + esc(t("tcErr")) + "</p>"; else form(); }
+  async function load() {
+    if (!phone) { current = null; render(); return null; }
+    try { const j = await api("GET", "?phone=" + encodeURIComponent(phone)); current = j.card; if (!current) save(""); err = ""; }
+    catch (e) { err = "load"; }
+    render(); return current;
+  }
+  out.addEventListener("click", async (e) => {
+    if (e.target.id === "tc-go") {
+      const n = document.getElementById("tc-n").value, p = document.getElementById("tc-p").value;
+      e.target.disabled = true;
+      try {
+        const lookup = await api("GET", "?phone=" + encodeURIComponent(p)).catch(() => ({ card: null }));
+        const j = lookup.card ? lookup : await api("POST", "", { name: n, phone: p });
+        current = j.card; save(current.phone); err = "";
+      } catch (x) { err = x.message === "http" ? t("tcErr") : t("tcErrIn"); }
+      render();
+    } else if (e.target.id === "tc-ref") { load(); }
+    else if (e.target.id === "tc-out-b") { save(""); current = null; err = ""; render(); }
+  });
+  render(); if (phone) load();
+  document.addEventListener("click", (e) => { const b = e.target.closest(".lang button[data-lang]"); if (b) setTimeout(render, 0); });
+  return { load, get phone() { return phone; }, get card() { return current; } };
+})();
+</script>
+<script>
 /* Pantalla de bienvenida: logo 1,5 s y luego la foto de Zoe con los botones. Una vez por visita. */
 {
   const wl = document.getElementById("welcome");
@@ -3378,7 +3494,7 @@ document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click
           const wd = new Intl.DateTimeFormat(loc(), { weekday: "short" }).format(d), mo = new Intl.DateTimeFormat(loc(), { month: "short" }).format(d);
           card = '<div class="wl-card"><div class="wl-dd">' + esc(wd) + "<b>" + d.getDate() + "</b>" + esc(mo) + "</div><div><small>" + esc(t("wlNext")) + "</small><strong>" + esc(s[lang].name) + (typeof me.time === "number" ? " · " + hhmm(me.time) : "") + "</strong></div></div>";
         }
-        html = "<h2>Ciao " + esc(first) + '<span>' + esc(t("wlBack")) + "</span></h2>" + card +
+        html = "<h2>Ciao " + esc(first) + '<span>' + esc(t("wlBack")) + "</span></h2>" + card + '<div id="wl-tc"></div>' +
           '<button class="wl-btn p" type="button" data-wl="' + (s ? "again" : "book") + '">' + esc(s ? t("wlAgain") : t("wlBook")) + "<span>→</span></button>" +
           '<button class="wl-lnk" type="button" data-wl="home">' + esc(t("wlEnter")) + " ›</button>";
       } else {
@@ -3386,11 +3502,16 @@ document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click
           '<p class="wl-sub">' + esc(t("wlSub")) + "</p>" +
           '<button class="wl-btn p" type="button" data-wl="book">' + esc(t("wlBook")) + "<span>→</span></button>" +
           '<button class="wl-btn g" type="button" data-wl="works">' + esc(t("wlWorks")) + "<span>›</span></button>" +
-          '<button class="wl-lnk" type="button" data-wl="home">' + esc(t("wlEnter")) + " ›</button>";
+          '<button class="wl-lnk" type="button" data-wl="tess">' + esc(t("tcWl")) + " ›</button>";
       }
       document.getElementById("wl-body").innerHTML = html;
     };
     draw();
+    if (TC.phone) TC.load().then((c) => {
+      const box = document.getElementById("wl-tc"); if (!box || !c) return;
+      box.innerHTML = '<div class="wl-card" style="display:block"><div class="wl-tc" style="border:0;padding:0;margin:0"><div><small>' + esc(t("tcWl")) + "</small><strong>" + esc(t("tcStamps").replace("{n}", c.stamps)) + '</strong></div><div class="st">' +
+        [0, 1, 2].map((i) => '<i class="' + (i < c.stamps ? "on" : "") + '">' + (i < c.stamps ? "✓" : "") + "</i>").join("") + "</div></div></div>";
+    });
     wl.hidden = false; document.documentElement.style.overflow = "hidden";
     setTimeout(() => document.getElementById("wl-splash").classList.add("out"), 1500);
     document.getElementById("wl-splash").addEventListener("click", () => document.getElementById("wl-splash").classList.add("out"));
@@ -3398,6 +3519,7 @@ document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click
       const b = e.target.closest("[data-wl]"); if (!b) return;
       const go = b.dataset.wl;
       if (go === "again") { close(); const a = document.getElementById("again-btn"); if (a) a.click(); else showTab("book"); }
+      else if (go === "tess") { close("info"); setTimeout(() => { const el = document.getElementById("tess"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
       else close(go);
     });
   }

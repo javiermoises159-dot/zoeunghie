@@ -1,0 +1,8 @@
+name = "zoeunghie"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zoeunghie"
+database_id = "07e73cb0-12d0-4226-9533-585b12149552"
