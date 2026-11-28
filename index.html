@@ -706,6 +706,10 @@ h2 { font-size: 1.1rem; }
 #t-rem p { margin: 6px 0; }
 .lc-disc { margin-top: 6px; align-self: flex-start; font-size: 10.5px; font-weight: 600; color: #2f8f5b; background: #e6f6ee; border-radius: 99px; padding: 3px 8px; }
 .c-disc { margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: #e6f6ee; color: #1f6b43; font-size: 14px; }
+/* Barra de abajo: se esconde al bajar y vuelve al subir */
+#bnav{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
+#bnav.bnav-off{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion: reduce){#bnav{transition:none}}
 /* Aggiungi alla Home */
 .inst{display:flex;flex-direction:row;gap:12px;align-items:center;background:var(--accent-soft);border-radius:20px;padding:12px 14px}
 .inst img{width:52px;height:52px;border-radius:14px;flex:none;box-shadow:0 6px 14px -8px rgba(196,42,116,.7)}
@@ -3259,6 +3263,23 @@ document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click
   if ("serviceWorker" in navigator && !inFrame && location.protocol === "https:") {
     addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
   }
+}
+</script>
+<script>
+/* Barra de abajo: al bajar para mirar servicios y fotos se esconde; al subir un poco vuelve */
+{
+  const bar = document.getElementById("bnav");
+  let lastY = window.scrollY, ticking = false;
+  const upd = () => {
+    const y = window.scrollY, d = y - lastY;
+    if (y < 60) bar.classList.remove("bnav-off");
+    else if (d > 8) bar.classList.add("bnav-off");
+    else if (d < -8) bar.classList.remove("bnav-off");
+    if (Math.abs(d) > 8 || y < 60) lastY = y;
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-tab]")) { bar.classList.remove("bnav-off"); lastY = 0; } });
 }
 </script>
 </body>
