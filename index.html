@@ -11,6 +11,12 @@
 <meta property="og:image" content="https://zoeunghie.pages.dev/fotos/hero.jpg">
 <link rel="canonical" href="https://zoeunghie.pages.dev/">
 <meta name="theme-color" content="#fde8f1">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="zoeunghie_">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 22a12 12 0 0 1 24 0v28a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z' fill='%23f078aa'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap">
 <style>
@@ -700,8 +706,27 @@ h2 { font-size: 1.1rem; }
 #t-rem p { margin: 6px 0; }
 .lc-disc { margin-top: 6px; align-self: flex-start; font-size: 10.5px; font-weight: 600; color: #2f8f5b; background: #e6f6ee; border-radius: 99px; padding: 3px 8px; }
 .c-disc { margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: #e6f6ee; color: #1f6b43; font-size: 14px; }
+/* Aggiungi alla Home */
+.inst{display:flex;flex-direction:row;gap:12px;align-items:center;background:var(--accent-soft);border-radius:20px;padding:12px 14px}
+.inst img{width:52px;height:52px;border-radius:14px;flex:none;box-shadow:0 6px 14px -8px rgba(196,42,116,.7)}
+.inst .tx{flex:1;min-width:0}.inst b{display:block;font-size:.95rem}.inst small{font-size:.8rem;color:var(--muted)}
+.inst .btn{flex:none}
+.inst-bg{position:fixed;inset:0;z-index:100;background:rgba(36,24,32,.45);display:flex;align-items:flex-end;justify-content:center}
+.inst-bg[hidden]{display:none!important}
+.inst-sh{width:100%;max-width:560px;background:#fff;border-radius:26px 26px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));animation:inst-up .35s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow:auto}
+@keyframes inst-up{from{transform:translateY(100%)}}
+.inst-grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.inst-hd{display:flex;gap:12px;align-items:center}.inst-hd img{width:56px;height:56px;border-radius:15px}
+.inst-hd h2{font-size:1.1rem}.inst-hd small{color:var(--muted);font-size:.85rem}
+.inst-os{display:flex;gap:6px;padding:4px;background:var(--accent-soft);border-radius:999px;margin-top:16px}
+.inst-os button{flex:1;border:0;background:transparent;border-radius:999px;padding:8px;font-weight:600;font-size:.85rem;color:var(--fg);min-height:40px}
+.inst-os button[aria-pressed="true"]{background:#fff;color:var(--accent-ink);box-shadow:0 2px 8px -4px rgba(196,42,116,.5)}
+.inst-steps{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
+.inst-steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;background:var(--accent-soft);border-radius:14px;padding:10px 12px;font-size:.92rem}
+.inst-steps i{font-style:normal;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;color:var(--accent-ink)}
+.inst-sh .btn{width:100%}
+@media (display-mode: standalone){.inst,#inst-info{display:none!important}}
 </style>
-</head>
 <body>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -724,6 +749,12 @@ h2 { font-size: 1.1rem; }
       <p data-i="hSub"></p>
       <span class="hours" id="hours"></span>
       <button class="ncta" type="button" data-tab="book"><span data-i="hCta"></span><span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="inst" id="inst-card" hidden>
+      <img src="icon-192.png" alt="" width="52" height="52">
+      <div class="tx"><b data-i="instT"></b><small data-i="instS"></small></div>
+      <button class="btn" type="button" data-inst data-i="instBtn"></button>
     </section>
 
     <section class="me-card" id="again" hidden>
@@ -986,6 +1017,7 @@ h2 { font-size: 1.1rem; }
       <p class="where-zone" data-i="zone"></p>
       <p class="small" data-i="whereNote"></p>
       <a class="alt link" id="maps" href="#" target="_blank" rel="noopener" data-i="mapsBtn"></a>
+      <button class="alt link" id="inst-info" type="button" data-inst data-i="instT" hidden></button>
       <a class="alt link" id="ig" href="https://www.instagram.com/zoeunghie_/" target="_blank" rel="noopener" data-i="igBtn"></a>
       <a class="alt link" id="review" href="#" target="_blank" rel="noopener" data-i="reviewBtn" hidden></a>
     </section>
@@ -1258,6 +1290,7 @@ h2 { font-size: 1.1rem; }
   </div>
 </div>
 
+<div class="inst-bg" id="inst-bg" hidden><div class="inst-sh" id="inst-sh" role="dialog" aria-modal="true" aria-labelledby="inst-h"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="config.js"></script>
 <script>
@@ -1623,6 +1656,14 @@ const I18N = {
     hTitle1: "Unghie fatte",
     hTitle2: "con calma e cura.",
     hCta: "Prenota ora",
+    instT: "Aggiungi alla Home",
+    instS: "Prenota con un tocco, come un'app.",
+    instBtn: "Aggiungi",
+    instH: "zoeunghie_ sulla tua Home",
+    instSub: "Si apre a schermo intero, come un'app.",
+    instIos: ["Apri questa pagina con <b>Safari</b>", "Tocca <b>Condividi</b> (il quadrato con la freccia in su)", "Scegli <b>Aggiungi alla schermata Home</b> e poi <b>Aggiungi</b>"],
+    instAnd: ["Apri questa pagina con <b>Chrome</b>", "Tocca il menu <b>⋮</b> in alto a destra", "Scegli <b>Installa app</b> o <b>Aggiungi a schermata Home</b>"],
+    instOk: "Ho capito",
     seeAll: "Vedi tutti i lavori",
     navWorks: "Lavori",
     pService: "Trattamento",
@@ -1840,6 +1881,14 @@ const I18N = {
     hTitle1: "Uñas hechas",
     hTitle2: "con calma y cuidado.",
     hCta: "Reservar ahora",
+    instT: "Añadir a la pantalla de inicio",
+    instS: "Reserva con un toque, como una app.",
+    instBtn: "Añadir",
+    instH: "zoeunghie_ en tu pantalla de inicio",
+    instSub: "Se abre a pantalla completa, como una app.",
+    instIos: ["Abre esta página con <b>Safari</b>", "Toca <b>Compartir</b> (el cuadrado con la flecha hacia arriba)", "Elige <b>Añadir a pantalla de inicio</b> y luego <b>Añadir</b>"],
+    instAnd: ["Abre esta página con <b>Chrome</b>", "Toca el menú <b>⋮</b> arriba a la derecha", "Elige <b>Instalar app</b> o <b>Añadir a pantalla de inicio</b>"],
+    instOk: "Entendido",
     seeAll: "Ver todos los trabajos",
     navWorks: "Trabajos",
     pService: "Tratamiento",
@@ -3178,5 +3227,39 @@ document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click
 })();
 </script>
 
+<script>
+/* Aggiungi alla Home: tarjeta en el inicio, botón en Info y hoja con los pasos (iPhone / Android). */
+{
+  const inFrame = (() => { try { return window.top !== window; } catch (e) { return true; } })();
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let deferred = null, os = isIOS ? "ios" : "android";
+  const bg = document.getElementById("inst-bg"), sh = document.getElementById("inst-sh");
+  const show = !inFrame && !standalone;
+  document.getElementById("inst-card").hidden = !show;
+  document.getElementById("inst-info").hidden = !show;
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; });
+  addEventListener("appinstalled", () => { document.getElementById("inst-card").hidden = true; document.getElementById("inst-info").hidden = true; });
+  const draw = () => {
+    sh.innerHTML = '<div class="inst-grab"></div>' +
+      '<div class="inst-hd"><img src="icon-192.png" alt=""><div><h2 id="inst-h">' + t("instH") + '</h2><small>' + t("instSub") + '</small></div></div>' +
+      '<div class="inst-os" role="group"><button type="button" data-os="ios" aria-pressed="' + (os === "ios") + '">iPhone</button><button type="button" data-os="android" aria-pressed="' + (os === "android") + '">Android</button></div>' +
+      '<ol class="inst-steps">' + t(os === "ios" ? "instIos" : "instAnd").map((x, i) => "<li><i>" + (i + 1) + "</i><span>" + x + "</span></li>").join("") + "</ol>" +
+      '<button class="btn" type="button" id="inst-ok">' + t("instOk") + "</button>";
+  };
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-inst]")) {
+      if (deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; }); return; }
+      draw(); bg.hidden = false; return;
+    }
+    if (e.target === bg || e.target.id === "inst-ok") { bg.hidden = true; return; }
+    const o = e.target.closest("#inst-sh [data-os]"); if (o) { os = o.dataset.os; draw(); }
+  });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") bg.hidden = true; });
+  if ("serviceWorker" in navigator && !inFrame && location.protocol === "https:") {
+    addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  }
+}
+</script>
 </body>
 </html>
