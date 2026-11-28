@@ -707,6 +707,36 @@ h2 { font-size: 1.1rem; }
 .lc-disc { margin-top: 6px; align-self: flex-start; font-size: 10.5px; font-weight: 600; color: #2f8f5b; background: #e6f6ee; border-radius: 99px; padding: 3px 8px; }
 .c-disc { margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: #e6f6ee; color: #1f6b43; font-size: 14px; }
 .brand-logo img{display:block;width:64px;height:auto;filter:drop-shadow(0 6px 14px rgba(70,15,45,.45))}
+/* ===== Bienvenida ===== */
+#welcome{position:fixed;inset:0;z-index:300;background:#fff;overflow:hidden;transition:opacity .45s ease,transform .45s ease}
+#welcome.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.wl-splash{position:absolute;inset:0;z-index:2;background:radial-gradient(120% 80% at 50% 30%,#ffd3e5 0%,#f9a8c9 55%,#f07aaa 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .5s ease}
+.wl-splash.out{opacity:0;pointer-events:none}
+.wl-splash img{width:170px;height:auto;filter:drop-shadow(0 14px 30px rgba(120,20,70,.45));animation:wl-in .9s cubic-bezier(.2,.8,.2,1) both}
+.wl-splash .wl-b{font-family:"Great Vibes",cursive;font-size:2.8rem;color:#fff;text-shadow:0 2px 14px rgba(120,20,70,.4);animation:wl-in .9s .2s cubic-bezier(.2,.8,.2,1) both}
+.wl-splash small{position:absolute;bottom:calc(48px + env(safe-area-inset-bottom,0px));color:#fff;font-weight:500;letter-spacing:.2em;font-size:.72rem}
+.wl-dots{display:flex;gap:6px}.wl-dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.4;animation:wl-dot 1s infinite}.wl-dots i:nth-child(2){animation-delay:.15s}.wl-dots i:nth-child(3){animation-delay:.3s}
+@keyframes wl-in{from{opacity:0;transform:translateY(14px) scale(.94)}}
+@keyframes wl-dot{50%{opacity:1}}
+.wl-photo{position:absolute;inset:0;background:url(fotos/zoe.jpg) 58% 18%/cover no-repeat}
+.wl-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(70,15,45,.30) 0%,rgba(70,15,45,0) 22%,rgba(255,238,246,0) 40%,rgba(255,238,246,.92) 60%,#fff 74%)}
+.wl-logo{position:absolute;z-index:1;top:calc(18px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:84px;filter:drop-shadow(0 8px 20px rgba(70,15,45,.45))}
+.wl-body{position:absolute;z-index:1;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;padding:0 24px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:11px;animation:wl-in .6s cubic-bezier(.2,.8,.2,1) both}
+.wl-k{font-size:.72rem;font-weight:600;letter-spacing:.16em;color:#c42a74}
+.wl-body h2{display:block!important;font:700 2rem/1.05 Poppins,sans-serif;letter-spacing:-.02em;color:#241820;margin:0}
+.wl-body h2 span{display:block;font-family:"Great Vibes",cursive;font-weight:400;color:#c42a74;font-size:2.6rem;line-height:1.1}
+.wl-sub{color:#7a6a73;margin:0;font-size:.95rem}
+.wl-btn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:20px;padding:16px 22px;font:600 1rem Poppins,sans-serif;cursor:pointer;min-height:54px;text-align:left}
+.wl-btn.p{background:linear-gradient(160deg,#ffd3e5 0%,#f9a8c9 45%,#f07aaa 100%);color:#3a1028;box-shadow:0 12px 28px -14px rgba(196,42,116,.65)}
+.wl-btn.g{background:#fff;color:#241820;border:1.5px solid #f3d3e1}
+.wl-btn:active{transform:scale(.97)}
+.wl-lnk{background:none;border:0;font:500 .88rem Poppins,sans-serif;color:#7a6a73;cursor:pointer;padding:8px;min-height:40px}
+.wl-lnk b{color:#c42a74}
+.wl-card{background:#fff;border-radius:22px;padding:14px;border:1px solid #f6d7e4;box-shadow:0 16px 34px -20px rgba(110,30,70,.55);display:flex;gap:12px;align-items:center}
+.wl-dd{width:52px;height:56px;flex:none;border-radius:14px;background:#fde8f1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:.66rem;font-weight:600;color:#c42a74;text-transform:uppercase}
+.wl-dd b{font-size:1.3rem;color:#241820}
+.wl-card small{display:block;font-size:.75rem;color:#7a6a73}.wl-card strong{font-size:.92rem;color:#241820}
+@media (prefers-reduced-motion: reduce){#welcome,.wl-splash,.wl-splash img,.wl-splash .wl-b,.wl-body,.wl-dots i{animation:none!important;transition:none!important}}
 /* Barra de abajo: se esconde al bajar y vuelve al subir */
 #bnav{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
 #bnav.bnav-off{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
@@ -1300,6 +1330,12 @@ h2 { font-size: 1.1rem; }
   </div>
 </div>
 
+<div id="welcome" hidden aria-label="Benvenuta">
+  <div class="wl-photo"></div>
+  <img class="wl-logo" src="logo.svg" alt="zoeunghie_">
+  <div class="wl-body" id="wl-body"></div>
+  <div class="wl-splash" id="wl-splash"><img src="logo.svg" alt=""><span class="wl-b" id="wl-b"></span><div class="wl-dots"><i></i><i></i><i></i></div><small id="wl-place"></small></div>
+</div>
 <div class="inst-bg" id="inst-bg" hidden><div class="inst-sh" id="inst-sh" role="dialog" aria-modal="true" aria-labelledby="inst-h"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="config.js"></script>
@@ -1666,6 +1702,17 @@ const I18N = {
     hTitle1: "Unghie fatte",
     hTitle2: "con calma e cura.",
     hCta: "Prenota ora",
+    wlHi: "Benvenuta",
+    wlPlace: "UNGHIE E CIGLIA · TORINO",
+    wlTitle: "Benvenuta da Zoe",
+    wlScript: "unghie con amore",
+    wlSub: "Prenota in un minuto e ti confermo su WhatsApp.",
+    wlBook: "Prenota il tuo appuntamento",
+    wlWorks: "Scopri i lavori",
+    wlEnter: "Entra nell'app",
+    wlBack: "bentornata 💕",
+    wlNext: "Il tuo appuntamento",
+    wlAgain: "Prenota di nuovo",
     instT: "Aggiungi alla Home",
     instS: "Prenota con un tocco.",
     instBtn: "Aggiungi",
@@ -1894,6 +1941,17 @@ const I18N = {
     hTitle1: "Uñas hechas",
     hTitle2: "con calma y cuidado.",
     hCta: "Reservar ahora",
+    wlHi: "Bienvenida",
+    wlPlace: "UÑAS Y PESTAÑAS · TURÍN",
+    wlTitle: "Bienvenida con Zoe",
+    wlScript: "uñas con amor",
+    wlSub: "Reserva en un minuto y te confirmo por WhatsApp.",
+    wlBook: "Reserva tu cita",
+    wlWorks: "Ver los trabajos",
+    wlEnter: "Entrar en la app",
+    wlBack: "qué bueno verte 💕",
+    wlNext: "Tu cita",
+    wlAgain: "Reservar otra vez",
     instT: "Añadir a la pantalla de inicio",
     instS: "Reserva con un toque.",
     instBtn: "Añadir",
@@ -3294,6 +3352,55 @@ document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-tab]")) { bar.classList.remove("bnav-off"); lastY = 0; } });
+}
+</script>
+<script>
+/* Pantalla de bienvenida: logo 1,5 s y luego la foto de Zoe con los botones. Una vez por visita. */
+{
+  const wl = document.getElementById("welcome");
+  let inFrame = true; try { inFrame = window.top !== window; } catch (e) {}
+  let seen = false; try { seen = sessionStorage.getItem("zoe-wl") === "1"; } catch (e) {}
+  const deep = location.hash && location.hash.length > 1;
+  if (!inFrame && !seen && !deep) {
+    const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const close = (tab) => { try { sessionStorage.setItem("zoe-wl", "1"); } catch (e) {} wl.classList.add("out"); document.documentElement.style.overflow = ""; setTimeout(() => { wl.hidden = true; }, 460); if (tab) showTab(tab); };
+    const draw = () => {
+      document.getElementById("wl-b").textContent = t("wlHi");
+      document.getElementById("wl-place").textContent = t("wlPlace");
+      const first = me && me.name ? me.name.split(" ")[0] : "";
+      const s = me && me.date && SERVICES.find((x) => x.id === me.service);
+      const upcoming = s && me.date >= key(new Date());
+      let html;
+      if (first) {
+        let card = "";
+        if (upcoming) {
+          const d = new Date(me.date + "T12:00");
+          const wd = new Intl.DateTimeFormat(loc(), { weekday: "short" }).format(d), mo = new Intl.DateTimeFormat(loc(), { month: "short" }).format(d);
+          card = '<div class="wl-card"><div class="wl-dd">' + esc(wd) + "<b>" + d.getDate() + "</b>" + esc(mo) + "</div><div><small>" + esc(t("wlNext")) + "</small><strong>" + esc(s[lang].name) + (typeof me.time === "number" ? " · " + hhmm(me.time) : "") + "</strong></div></div>";
+        }
+        html = "<h2>Ciao " + esc(first) + '<span>' + esc(t("wlBack")) + "</span></h2>" + card +
+          '<button class="wl-btn p" type="button" data-wl="' + (s ? "again" : "book") + '">' + esc(s ? t("wlAgain") : t("wlBook")) + "<span>→</span></button>" +
+          '<button class="wl-lnk" type="button" data-wl="home">' + esc(t("wlEnter")) + " ›</button>";
+      } else {
+        html = '<span class="wl-k">TORINO · MADONNA DI CAMPAGNA</span><h2>' + esc(t("wlTitle")) + "<span>" + esc(t("wlScript")) + "</span></h2>" +
+          '<p class="wl-sub">' + esc(t("wlSub")) + "</p>" +
+          '<button class="wl-btn p" type="button" data-wl="book">' + esc(t("wlBook")) + "<span>→</span></button>" +
+          '<button class="wl-btn g" type="button" data-wl="works">' + esc(t("wlWorks")) + "<span>›</span></button>" +
+          '<button class="wl-lnk" type="button" data-wl="home">' + esc(t("wlEnter")) + " ›</button>";
+      }
+      document.getElementById("wl-body").innerHTML = html;
+    };
+    draw();
+    wl.hidden = false; document.documentElement.style.overflow = "hidden";
+    setTimeout(() => document.getElementById("wl-splash").classList.add("out"), 1500);
+    document.getElementById("wl-splash").addEventListener("click", () => document.getElementById("wl-splash").classList.add("out"));
+    wl.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-wl]"); if (!b) return;
+      const go = b.dataset.wl;
+      if (go === "again") { close(); const a = document.getElementById("again-btn"); if (a) a.click(); else showTab("book"); }
+      else close(go);
+    });
+  }
 }
 </script>
 </body>
